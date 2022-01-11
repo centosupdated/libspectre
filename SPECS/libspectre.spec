@@ -1,11 +1,13 @@
 Name:           libspectre
 Version:        0.2.9
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        A library for rendering PostScript(TM) documents
 
 License:        GPLv2+
 URL:            http://libspectre.freedesktop.org
 Source0:        http://libspectre.freedesktop.org/releases/%{name}-%{version}.tar.gz
+
+Patch0:         libspectre-0.2.9-alignment.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -30,7 +32,7 @@ developing applications that use %{name}.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 
 %build
@@ -61,6 +63,10 @@ rm -fv %{buildroot}%{_libdir}/libspectre.la
 
 
 %changelog
+* Wed Dec 08 2021 Marek Kasik <mkasik@redhat.com> - 0.2.9-6
+- Set alignment for rendering to default
+- Resolves: #2029329
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.2.9-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
